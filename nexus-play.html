@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NEXUS PLAY — Arena Gaming PS4 & PS5 terbaik. Buka 24 jam, fasilitas premium, booking mudah via WhatsApp.">
+<title>NEXUS PLAY — Arena Gaming Kasta Tertinggi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--c:#00f5ff;--m:#ff00aa;--g:#ffd700;--dk:#030712;--d2:#080f1c;--d3:#0d1424;--cd:#0b1120;--tx:#cbd5e1;--mt:#475569;--bd:rgba(0,245,255,.12)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--c) var(--dk)}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--dk)}::-webkit-scrollbar-thumb{background:var(--c);border-radius:2px}
+body{background:var(--dk);color:var(--tx);font-family:'Rajdhani',sans-serif;overflow-x:hidden;cursor:none}
+@media(max-width:768px){body{cursor:auto}}
+a{text-decoration:none;color:inherit}
+/* LOADING */
+#ld{position:fixed;inset:0;z-index:9999;background:var(--dk);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s .1s}
+#ld.go{opacity:0;pointer-events:none}
+.ld-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:2rem;background:linear-gradient(90deg,var(--c),var(--m));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:2rem;animation:gpulse 1s ease-in-out infinite}
+.ld-bar{width:200px;height:2px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden}
+.ld-fill{height:100%;background:linear-gradient(90deg,var(--c),var(--m));border-radius:2px;animation:lfill 1.3s ease forwards}
+@keyframes lfill{0%{width:0}100%{width:100%}}
+.ld-txt{font-size:.65rem;color:var(--mt);letter-spacing:3px;text-transform:uppercase;margin-top:.7rem;font-family:'Orbitron',monospace}
+/* SCROLL PROGRESS */
+#pg{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--c),var(--m));z-index:9998;transition:width .1s}
+/* PARTICLES */
+#pts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.pt{position:absolute;border-radius:50%;animation:ptfl linear infinite;opacity:0}
+@keyframes ptfl{0%{transform:translateY(100vh) rotate(0);opacity:0}10%{opacity:.5}90%{opacity:.2}100%{transform:translateY(-10vh) rotate(720deg);opacity:0}}
+/* SCAN */
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.02) 3px,rgba(0,0,0,.02) 4px);pointer-events:none;z-index:1}
+/* CURSOR */
+#cu{width:10px;height:10px;border-radius:50%;background:var(--c);position:fixed;top:0;left:0;pointer-events:none;z-index:9997;transform:translate(-50%,-50%);box-shadow:0 0 10px var(--c),0 0 22px rgba(0,245,255,.25)}
+#cu2{width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,245,255,.38);position:fixed;top:0;left:0;pointer-events:none;z-index:9996;transform:translate(-50%,-50%)}
+@media(max-width:768px){#cu,#cu2{display:none}}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;height:66px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:rgba(3,7,18,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--bd);transition:.3s}
+nav.sc{background:rgba(3,7,18,.98);box-shadow:0 4px 30px rgba(0,0,0,.5)}
+.nlogo{font-family:'Orbitron',monospace;font-weight:900;font-size:1.25rem;background:linear-gradient(90deg,var(--c),var(--m));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:flex;align-items:center;gap:9px;cursor:none}
+.nbox{width:34px;height:34px;border:1.5px solid var(--c);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;-webkit-text-fill-color:initial;box-shadow:0 0 9px rgba(0,245,255,.22);flex-shrink:0}
+.nlinks{display:flex;gap:1.7rem;align-items:center}
+.nlinks a{font-size:.8rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--mt);transition:.2s;position:relative}
+.nlinks a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:1px;background:var(--c);transform:scaleX(0);transition:.2s}
+.nlinks a:hover{color:var(--c)}.nlinks a:hover::after{transform:scaleX(1)}
+.nbtn{padding:7px 16px;border:1.5px solid var(--c);border-radius:4px;color:var(--c);font-family:'Orbitron',monospace;font-size:.62rem;letter-spacing:2px;cursor:none;background:transparent;transition:.2s}
+.nbtn:hover{background:rgba(0,245,255,.1);box-shadow:0 0 14px rgba(0,245,255,.22)}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:none;padding:4px;background:transparent;border:none}
+.hbg span{width:21px;height:2px;background:var(--c);border-radius:2px;transition:.3s;display:block}
+.mmenu{display:none;position:fixed;top:66px;left:0;right:0;background:rgba(3,7,18,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--bd);padding:1.4rem 5%;flex-direction:column;gap:.9rem;z-index:499}
+.mmenu.op{display:flex}
+.mmenu a{font-size:.88rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--mt);padding:.45rem 0;border-bottom:1px solid rgba(255,255,255,.03);transition:.2s}
+.mmenu a:hover{color:var(--c)}
+@media(max-width:768px){.nlinks{display:none}.hbg{display:flex}}
+/* SECTION */
+section{padding:7rem 5%;position:relative;z-index:2}
+.tag{font-size:.65rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--c);display:block;margin-bottom:.7rem}
+h2.sec{font-family:'Orbitron',monospace;font-size:clamp(1.55rem,3.3vw,2.7rem);font-weight:900;text-transform:uppercase;color:#fff;line-height:1.1;margin-bottom:.75rem}
+h2.sec span{background:linear-gradient(90deg,var(--c),var(--m));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.ln{width:54px;height:3px;background:linear-gradient(90deg,var(--c),var(--m));border-radius:2px;margin:.85rem 0 1.1rem}
+.sub{color:var(--mt);font-family:'Inter',sans-serif;font-size:.92rem;line-height:1.75;max-width:520px}
+.inn{max-width:1200px;margin:0 auto}
+/* REVEAL ANIMS */
+.rv{opacity:0;transform:translateY(26px);transition:.65s ease}
+.rv.up{opacity:1;transform:none}
+.rl{opacity:0;transform:translateX(-28px);transition:.65s ease}
+.rl.up{opacity:1;transform:none}
+.rr{opacity:0;transform:translateX(28px);transition:.65s ease}
+.rr.up{opacity:1;transform:none}
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding-top:66px;overflow:hidden;text-align:center}
+.hbg2{position:absolute;inset:0;background:radial-gradient(ellipse 75% 60% at 50% 50%,rgba(0,245,255,.07) 0%,transparent 65%),radial-gradient(ellipse 45% 45% at 20% 75%,rgba(255,0,170,.07) 0%,transparent 58%)}
+.hgrd{position:absolute;inset:0;background-image:linear-gradient(rgba(0,245,255,.033) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,.033) 1px,transparent 1px);background-size:55px 55px;mask-image:radial-gradient(ellipse 80% 70% at center,black 20%,transparent 75%)}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:5px 15px;border:1px solid rgba(0,245,255,.28);border-radius:100px;background:rgba(0,245,255,.06);font-size:.68rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--c);margin-bottom:1.7rem;animation:gpulse 2.5s ease-in-out infinite}
+@keyframes gpulse{0%,100%{box-shadow:0 0 0 rgba(0,245,255,.1)}50%{box-shadow:0 0 18px rgba(0,245,255,.2)}}
+.bdot{width:6px;height:6px;border-radius:50%;background:var(--c);animation:bk 1.1s infinite}
+@keyframes bk{0%,100%{opacity:1}50%{opacity:.15}}
+h1.hero{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(2.3rem,5.8vw,5rem);line-height:1.03;text-transform:uppercase;letter-spacing:-1px;margin-bottom:1.3rem}
+.hw{color:#fff;display:block}
+.hg{display:block;background:linear-gradient(90deg,var(--c) 0%,var(--m) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 22px rgba(0,245,255,.22))}
+.hsub{font-size:1.05rem;color:var(--mt);line-height:1.75;max-width:560px;margin:0 auto 2.4rem;font-family:'Inter',sans-serif}
+.btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.bp{padding:13px 30px;background:linear-gradient(135deg,var(--c),#0099cc);color:#000;font-family:'Orbitron',monospace;font-weight:700;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;border:none;border-radius:4px;cursor:none;display:inline-flex;align-items:center;gap:8px;box-shadow:0 0 26px rgba(0,245,255,.3);transition:.25s}
+.bp:hover{transform:translateY(-3px);box-shadow:0 0 42px rgba(0,245,255,.48)}
+.bs{padding:13px 30px;background:transparent;color:#fff;font-family:'Orbitron',monospace;font-weight:700;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;border:1.5px solid rgba(255,255,255,.17);border-radius:4px;cursor:none;display:inline-flex;align-items:center;gap:8px;transition:.25s}
+.bs:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.32)}
+/* STATS */
+.stats{max-width:860px;margin:3.2rem auto 0;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--bd);border-radius:8px;overflow:hidden;background:rgba(11,17,32,.85);backdrop-filter:blur(10px)}
+.si{padding:1.3rem 1.4rem;text-align:center;border-right:1px solid rgba(0,245,255,.07)}
+.si:last-child{border-right:none}
+.sn{font-family:'Orbitron',monospace;font-size:1.9rem;font-weight:900;background:linear-gradient(135deg,var(--c),var(--m));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block}
+.sl{font-size:.67rem;color:var(--mt);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+@media(max-width:560px){.stats{grid-template-columns:1fr}.si{border-right:none;border-bottom:1px solid rgba(0,245,255,.07)}.si:last-child{border-bottom:none}}
+/* MARQUEE */
+.mq{overflow:hidden;padding:1.1rem 0;background:rgba(0,245,255,.02);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.mt2{display:flex;gap:3.2rem;animation:marq 28s linear infinite;width:max-content}
+.mi{font-family:'Orbitron',monospace;font-size:.65rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(0,245,255,.36);white-space:nowrap;display:flex;align-items:center;gap:.9rem}
+.mi::before{content:'◆';font-size:.42rem;color:var(--m)}
+@keyframes marq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+/* HOW */
+#how{background:var(--d2)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:3.2rem;border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:rgba(0,245,255,.03)}
+.step{padding:2rem 1.6rem;background:var(--cd);position:relative;border-right:1px solid var(--bd);transition:.3s}
+.step:last-child{border-right:none}
+.step:hover{background:#0f1830}
+.sn2{font-family:'Orbitron',monospace;font-size:2.8rem;font-weight:900;color:rgba(0,245,255,.07);line-height:1;margin-bottom:.4rem}
+.si2{font-size:1.9rem;margin-bottom:.9rem;display:block}
+.step h3{font-family:'Orbitron',monospace;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#fff;margin-bottom:.55rem}
+.step p{font-size:.86rem;color:var(--mt);line-height:1.6;font-family:'Inter',sans-serif}
+@media(max-width:560px){.steps{grid-template-columns:1fr}.step{border-right:none;border-bottom:1px solid var(--bd)}.step:last-child{border-bottom:none}}
+/* FACILITIES */
+#fac{background:var(--dk)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:1px;margin-top:3.2rem;border-radius:10px;overflow:hidden;background:rgba(0,245,255,.06)}
+.fc{background:var(--cd);padding:1.9rem 1.5rem;transition:.3s;position:relative;overflow:hidden}
+.fc::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,245,255,.04),transparent);opacity:0;transition:.3s}
+.fc:hover{background:#0e1728}.fc:hover::before{opacity:1}
+.fi{width:50px;height:50px;border:1px solid rgba(0,245,255,.22);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;background:rgba(0,245,255,.05);margin-bottom:1.3rem;box-shadow:0 0 10px rgba(0,245,255,.07)}
+.fc h3{font-family:'Orbitron',monospace;font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#fff;margin-bottom:.55rem}
+.fc p{font-size:.86rem;color:var(--mt);line-height:1.6;font-family:'Inter',sans-serif}
+/* PRICING */
+#pricing{background:var(--d2)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem;margin-top:3.2rem;align-items:center}
+.pc{border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:2.1rem;background:var(--cd);position:relative;overflow:hidden;transition:.3s}
+.pc:hover{transform:translateY(-5px);border-color:rgba(0,245,255,.18)}
+.pcf{border-color:rgba(255,0,170,.33);background:linear-gradient(145deg,#130b1f,#0d1220);box-shadow:0 0 46px rgba(255,0,170,.09);transform:scale(1.03)}
+.pcf:hover{transform:scale(1.03) translateY(-5px)}
+.pbadge{position:absolute;top:1.1rem;right:1.1rem;background:linear-gradient(135deg,var(--m),#cc0088);color:#fff;font-size:.55rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border-radius:100px;box-shadow:0 0 10px rgba(255,0,170,.32)}
+.pt3{font-size:.62rem;letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:.35rem}
+.tc{color:var(--c)}.tv{color:var(--m)}.tg{color:var(--g)}
+.pnm{font-family:'Orbitron',monospace;font-size:1.25rem;font-weight:900;text-transform:uppercase;color:#fff;margin-bottom:1.2rem;letter-spacing:1px}
+.pnum{font-family:'Orbitron',monospace;font-size:2.4rem;font-weight:900;display:block;line-height:1}
+.nc{color:var(--c);text-shadow:0 0 16px rgba(0,245,255,.25)}.nv{color:var(--m);text-shadow:0 0 16px rgba(255,0,170,.25)}.ng{color:var(--g);text-shadow:0 0 16px rgba(255,215,0,.25)}
+.punit{font-size:.82rem;color:var(--mt);margin-top:3px;display:block;font-family:'Inter',sans-serif}
+.pdiv{height:1px;background:rgba(255,255,255,.05);margin:1.3rem 0}
+.fl2{list-style:none;margin-bottom:1.7rem}
+.fl2 li{display:flex;align-items:flex-start;gap:8px;font-size:.88rem;color:#8b95a8;padding:.42rem 0;border-bottom:1px solid rgba(255,255,255,.03);font-family:'Inter',sans-serif}
+.fl2 li:last-child{border-bottom:none}
+.ck{width:16px;height:16px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.62rem;flex-shrink:0;margin-top:1px}
+.cc{background:rgba(0,245,255,.12);color:var(--c)}.cv{background:rgba(255,0,170,.12);color:var(--m)}.cg{background:rgba(255,215,0,.12);color:var(--g)}
+.bbtn{width:100%;padding:12px;font-family:'Orbitron',monospace;font-size:.67rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;border-radius:4px;cursor:none;transition:.25s}
+.bbc{background:rgba(0,245,255,.08);color:var(--c);border:1px solid rgba(0,245,255,.26)}.bbc:hover{background:rgba(0,245,255,.16);box-shadow:0 0 16px rgba(0,245,255,.18)}
+.bbv{background:linear-gradient(135deg,var(--m),#cc0088);color:#fff;border:none;box-shadow:0 0 20px rgba(255,0,170,.26)}.bbv:hover{box-shadow:0 0 34px rgba(255,0,170,.46);transform:translateY(-1px)}
+.bbg{background:rgba(255,215,0,.08);color:var(--g);border:1px solid rgba(255,215,0,.26)}.bbg:hover{background:rgba(255,215,0,.16);box-shadow:0 0 16px rgba(255,215,0,.18)}
+/* UNITS */
+#units{background:var(--dk)}
+.uflt{display:flex;gap:.55rem;margin-bottom:2rem;flex-wrap:wrap}
+.uf{padding:7px 15px;border:1px solid rgba(255,255,255,.1);border-radius:100px;color:var(--mt);font-size:.72rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;cursor:none;background:transparent;transition:.2s;font-family:'Orbitron',monospace}
+.uf.act,.uf:hover{border-color:var(--c);color:var(--c);background:rgba(0,245,255,.06)}
+.ugrd{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.9rem}
+.uc{border-radius:8px;padding:1.15rem;position:relative;overflow:hidden;transition:.25s}
+.uc:hover{transform:translateY(-3px)}
+.ua{background:rgba(0,245,255,.04);border:1px solid rgba(0,245,255,.17)}
+.uo{background:rgba(239,68,68,.03);border:1px solid rgba(239,68,68,.11);opacity:.7}
+.um{background:rgba(245,158,11,.03);border:1px solid rgba(245,158,11,.11);opacity:.65}
+.ust{display:flex;align-items:center;gap:5px;font-size:.58rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:.85rem}
+.dl{width:6px;height:6px;border-radius:50%;animation:bk 1.4s infinite}
+.dca{background:var(--c);box-shadow:0 0 6px var(--c)}.dre{background:#ef4444;box-shadow:0 0 6px #ef4444}.dma{background:#f59e0b;box-shadow:0 0 6px #f59e0b}
+.sca{color:var(--c)}.sre{color:#ef4444}.sma{color:#f59e0b}
+.ucat{font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--mt);margin-bottom:.28rem;font-weight:600}
+.uname{font-family:'Orbitron',monospace;font-size:.72rem;font-weight:700;color:#fff;margin-bottom:.65rem;line-height:1.35}
+.utm{font-size:.76rem;color:#ef4444;display:flex;align-items:center;gap:4px;font-family:'Inter',sans-serif}
+.ubtn{width:100%;padding:7px;background:rgba(0,245,255,.07);border:1px solid rgba(0,245,255,.2);color:var(--c);font-size:.58rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;border-radius:4px;cursor:none;font-family:'Orbitron',monospace;transition:.2s;margin-top:.45rem}
+.ubtn:hover{background:rgba(0,245,255,.16);box-shadow:0 0 9px rgba(0,245,255,.16)}
+/* GAME */
+#game{background:var(--d2)}
+.gbox{max-width:660px;margin:3rem auto 0;border:1px solid var(--bd);border-radius:12px;background:var(--cd);overflow:hidden}
+.ghdr{padding:1.4rem 1.8rem;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center}
+.gtitle{font-family:'Orbitron',monospace;font-size:.85rem;font-weight:700;text-transform:uppercase;color:var(--c)}
+.gscore2{font-family:'Orbitron',monospace;font-size:.82rem;font-weight:700;color:var(--g)}
+.gbody{padding:1.8rem}
+.gemoji{font-size:3.8rem;display:block;text-align:center;margin:1rem 0;animation:pop .4s ease}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.gq{font-size:1.05rem;color:#fff;font-weight:600;margin-bottom:.4rem;text-align:center}
+.ghint{font-size:.83rem;color:var(--mt);text-align:center;margin-bottom:1.4rem;font-family:'Inter',sans-serif}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:1.3rem}
+.gopt{padding:11px;border:1px solid rgba(255,255,255,.09);border-radius:6px;background:rgba(255,255,255,.03);color:#c0ccd8;font-size:.87rem;font-weight:600;cursor:none;transition:.2s;text-align:center;font-family:'Rajdhani',sans-serif}
+.gopt:hover:not(:disabled){border-color:rgba(0,245,255,.38);background:rgba(0,245,255,.06);color:#fff}
+.gopt.cor{border-color:#22c55e;background:rgba(34,197,94,.1);color:#86efac}
+.gopt.wr{border-color:#ef4444;background:rgba(239,68,68,.09);color:#fca5a5}
+.gopt:disabled{cursor:not-allowed}
+.gpbar{height:3px;background:rgba(255,255,255,.05);border-radius:2px;margin-bottom:1.4rem;overflow:hidden}
+.gpfill{height:100%;background:linear-gradient(90deg,var(--c),var(--m));border-radius:2px;transition:width .4s ease}
+.gfb{text-align:center;font-size:.88rem;font-weight:600;min-height:20px;margin-bottom:.9rem}
+.fbg{color:#86efac}.fbo{color:var(--g)}.fbb{color:#fca5a5}
+.gresult{text-align:center;padding:.8rem 0}
+.grscore{font-family:'Orbitron',monospace;font-size:2.8rem;font-weight:900;background:linear-gradient(135deg,var(--c),var(--m));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block}
+.grlbl{font-size:.75rem;color:var(--mt);letter-spacing:2px;text-transform:uppercase;margin:.4rem 0 .9rem}
+.voucher{background:rgba(0,245,255,.05);border:1px dashed rgba(0,245,255,.28);border-radius:7px;padding:.9rem;margin:.9rem 0;text-align:center}
+.vcode{font-family:'Orbitron',monospace;font-size:1.15rem;font-weight:900;color:var(--c);letter-spacing:4px;display:block;margin:.4rem 0}
+.vcopy{background:rgba(0,245,255,.09);border:1px solid rgba(0,245,255,.22);color:var(--c);padding:5px 13px;border-radius:4px;font-size:.67rem;font-family:'Orbitron',monospace;cursor:none;transition:.2s;letter-spacing:1px}
+.vcopy:hover{background:rgba(0,245,255,.17)}
+.gbtn{padding:9px 22px;font-family:'Orbitron',monospace;font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;border-radius:4px;cursor:none;border:none;margin:.25rem;display:inline-block}
+.gstart{background:linear-gradient(135deg,var(--c),#0099cc);color:#000;box-shadow:0 0 18px rgba(0,245,255,.28)}.gstart:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(0,245,255,.46)}
+.gnext{background:rgba(0,245,255,.09);border:1px solid rgba(0,245,255,.22);color:var(--c)}.gnext:hover{background:rgba(0,245,255,.17)}
+.gidle{text-align:center;padding:2.2rem 1rem}
+.gidle p{color:var(--mt);font-family:'Inter',sans-serif;font-size:.92rem;margin-bottom:1.6rem;line-height:1.65}
+/* LEADERBOARD */
+.lb-item{display:flex;align-items:center;gap:.75rem;padding:.85rem 1.1rem;background:var(--cd);border:1px solid rgba(255,255,255,.04);border-radius:7px;margin-bottom:.45rem;transition:.2s}
+.lb-item:hover{border-color:var(--bd);background:#0e1728}
+.lb-rank{font-family:'Orbitron',monospace;font-size:.76rem;font-weight:900;width:26px;text-align:center}
+.r1{color:var(--g)}.r2{color:#cbd5e1}.r3{color:#cd7f32}
+.lb-name{flex:1;font-weight:600;font-size:.9rem;color:#fff}
+.lb-sc{font-family:'Orbitron',monospace;font-size:.82rem;font-weight:700;color:var(--c)}
+/* REVIEWS */
+#reviews{background:var(--dk)}
+.rvgrd{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:1.2rem;margin-top:3.2rem}
+.rvc{background:var(--cd);border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:1.7rem;position:relative;overflow:hidden;transition:.3s}
+.rvc:hover{border-color:rgba(0,245,255,.16);transform:translateY(-4px)}
+.stars{color:var(--g);font-size:.82rem;letter-spacing:3px;margin-bottom:.85rem}
+.rvtxt{font-size:.89rem;color:#8395a7;line-height:1.7;margin-bottom:1.3rem;font-family:'Inter',sans-serif;font-style:italic}
+.rva{display:flex;align-items:center;gap:8px}
+.av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',monospace;font-size:.62rem;font-weight:700}
+.av1{background:rgba(0,245,255,.12);color:var(--c);border:1px solid rgba(0,245,255,.26)}
+.av2{background:rgba(255,0,170,.12);color:var(--m);border:1px solid rgba(255,0,170,.26)}
+.av3{background:rgba(255,215,0,.12);color:var(--g);border:1px solid rgba(255,215,0,.26)}
+.av4{background:rgba(132,204,22,.12);color:#a3e635;border:1px solid rgba(132,204,22,.26)}
+.av5{background:rgba(168,85,247,.12);color:#c084fc;border:1px solid rgba(168,85,247,.26)}
+.avn{font-weight:700;font-size:.86rem;color:#fff}
+.avs{font-size:.73rem;color:var(--mt)}
+/* FAQ */
+#faq{background:var(--d2)}
+.flist{margin-top:2.8rem;max-width:740px}
+.fitem{border:1px solid rgba(255,255,255,.07);border-radius:8px;margin-bottom:.65rem;overflow:hidden;transition:.25s}
+.fitem:hover{border-color:var(--bd)}
+.fq{width:100%;padding:1.15rem 1.3rem;background:transparent;border:none;color:#fff;font-size:.95rem;font-weight:600;font-family:'Rajdhani',sans-serif;text-align:left;cursor:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:.2s}
+.fq:hover{color:var(--c)}
+.ficon{font-size:1.15rem;color:var(--c);transition:.3s;flex-shrink:0}
+.fitem.op .ficon{transform:rotate(45deg)}
+.fa{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .3s}
+.fitem.op .fa{max-height:280px;padding:0 1.3rem 1.1rem}
+.fa p{font-size:.88rem;color:var(--mt);line-height:1.7;font-family:'Inter',sans-serif;border-top:1px solid rgba(255,255,255,.04);padding-top:.85rem}
+/* ORDER */
+#order{background:var(--dk)}
+.owrap{display:grid;grid-template-columns:1fr 1fr;gap:2.8rem;align-items:start;max-width:1100px;margin:3.2rem auto 0}
+@media(max-width:768px){.owrap{grid-template-columns:1fr}}
+.oform{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:1.9rem}
+.ftitle{font-family:'Orbitron',monospace;font-size:.86rem;font-weight:700;text-transform:uppercase;color:var(--c);margin-bottom:1.4rem;letter-spacing:1px}
+.fg{margin-bottom:1rem}
+.fl3{font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--mt);display:block;margin-bottom:.4rem}
+.fi3{width:100%;padding:10px 12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:6px;color:#fff;font-size:.9rem;font-family:'Rajdhani',sans-serif;transition:.2s;outline:none}
+.fi3:focus{border-color:rgba(0,245,255,.42);background:rgba(0,245,255,.03)}
+.fi3::placeholder{color:var(--mt)}
+select.fi3 option{background:#0d1424;color:#fff}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.pprev{background:rgba(0,245,255,.05);border:1px solid rgba(0,245,255,.12);border-radius:7px;padding:1rem;margin-bottom:1.2rem;display:flex;justify-content:space-between;align-items:center}
+.pplbl{font-size:.78rem;color:var(--mt);font-family:'Inter',sans-serif}
+.pptot{font-family:'Orbitron',monospace;font-size:1.15rem;font-weight:900;color:var(--c)}
+.wabtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;background:#25D366;color:#fff;font-family:'Orbitron',monospace;font-weight:700;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;border:none;border-radius:6px;cursor:none;box-shadow:0 0 18px rgba(37,211,102,.22);transition:.25s}
+.wabtn:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(37,211,102,.42)}
+.oinfo{display:flex;flex-direction:column;gap:1.1rem}
+.icard{background:var(--cd);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:1.3rem}
+.icard h4{font-family:'Orbitron',monospace;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--c);margin-bottom:.75rem}
+.icard p,.icard li{font-size:.86rem;color:var(--mt);line-height:1.65;font-family:'Inter',sans-serif}
+.icard ul{list-style:none;padding:0}.icard li{padding:.22rem 0;border-bottom:1px solid rgba(255,255,255,.03)}.icard li:last-child{border-bottom:none}
+.icard li::before{content:'▸ ';color:var(--c)}
+/* CTA */
+#cta{background:var(--d2);text-align:center}
+.ctai{max-width:680px;margin:0 auto;position:relative;z-index:1}
+.ctitle{font-family:'Orbitron',monospace;font-size:clamp(1.7rem,4.3vw,3.3rem);font-weight:900;text-transform:uppercase;color:#fff;margin-bottom:1.2rem;line-height:1.1}
+.csub{color:var(--mt);font-family:'Inter',sans-serif;font-size:.98rem;margin-bottom:2.3rem;line-height:1.65}
+/* FOOTER */
+footer{background:#000;border-top:1px solid rgba(0,245,255,.06);padding:3.2rem 5% 1.8rem}
+.finner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.3rem}
+@media(max-width:768px){.finner{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
+@media(max-width:440px){.finner{grid-template-columns:1fr}.fbrand{grid-column:auto}}
+.flogo{font-family:'Orbitron',monospace;font-weight:900;font-size:1.3rem;background:linear-gradient(90deg,var(--c),var(--m));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;margin-bottom:.75rem}
+.fdesc{font-size:.86rem;color:var(--mt);line-height:1.7;font-family:'Inter',sans-serif;margin-bottom:1.1rem}
+.soc{display:flex;gap:.55rem}
+.sli{width:32px;height:32px;border:1px solid rgba(255,255,255,.09);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:.2s;cursor:none}
+.sli:hover{border-color:var(--c);background:rgba(0,245,255,.07)}
+.fcol h4{font-family:'Orbitron',monospace;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#fff;margin-bottom:.95rem}
+.fcol a,.fcol p{display:block;font-size:.83rem;color:var(--mt);padding:.28rem 0;transition:.2s;font-family:'Inter',sans-serif;cursor:none}
+.fcol a:hover{color:var(--c)}
+.fbot{max-width:1200px;margin:1.8rem auto 0;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.04);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.45rem}
+.fbotxt{font-size:.78rem;color:var(--mt);font-family:'Inter',sans-serif}
+.btop{width:34px;height:34px;border:1px solid rgba(0,245,255,.18);border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:none;color:var(--c);font-size:.85rem;transition:.2s;background:transparent}
+.btop:hover{background:rgba(0,245,255,.09)}
+/* MODAL */
+.ovl{position:fixed;inset:0;z-index:800;background:rgba(0,0,0,.87);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:.3s}
+.ovl.on{opacity:1;pointer-events:all}
+.modal{background:var(--cd);border:1px solid rgba(0,245,255,.17);border-radius:12px;width:100%;max-width:440px;padding:2.1rem;transform:translateY(16px);transition:.3s;box-shadow:0 0 55px rgba(0,245,255,.07)}
+.ovl.on .modal{transform:translateY(0)}
+.mhd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.7rem}
+.mt3{font-family:'Orbitron',monospace;font-size:.95rem;font-weight:900;text-transform:uppercase;color:var(--c);letter-spacing:1px}
+.mlbl{font-size:.78rem;color:var(--mt);margin-top:4px;font-family:'Inter',sans-serif}
+.mclose{width:29px;height:29px;border-radius:5px;border:1px solid rgba(255,255,255,.09);background:transparent;color:var(--mt);font-size:1.05rem;cursor:none;display:flex;align-items:center;justify-content:center;transition:.2s}
+.mclose:hover{background:rgba(255,255,255,.04);color:#fff}
+.sbtn{width:100%;padding:13px;background:linear-gradient(135deg,var(--c),#0099cc);color:#000;font-family:'Orbitron',monospace;font-weight:900;font-size:.72rem;letter-spacing:3px;text-transform:uppercase;border:none;border-radius:6px;cursor:none;box-shadow:0 0 20px rgba(0,245,255,.26);transition:.25s}
+.sbtn:hover{transform:translateY(-2px);box-shadow:0 0 36px rgba(0,245,255,.46)}
+/* TOAST */
+.toast{position:fixed;bottom:1.8rem;right:1.8rem;z-index:900;background:rgba(0,245,255,.07);border:1px solid rgba(0,245,255,.26);backdrop-filter:blur(18px);border-radius:8px;padding:.85rem 1.25rem;max-width:295px;transform:translateY(75px);opacity:0;transition:all .42s cubic-bezier(.34,1.56,.64,1)}
+.toast.on{transform:translateY(0);opacity:1}
+.tt{font-family:'Orbitron',monospace;font-size:.67rem;font-weight:700;color:var(--c);letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
+.tm2{font-size:.8rem;color:var(--mt);font-family:'Inter',sans-serif}
+/* PROMO BANNER */
+.promo-banner{background:linear-gradient(135deg,rgba(0,245,255,.08),rgba(255,0,170,.06));border:1px solid rgba(0,245,255,.15);border-radius:10px;padding:1.2rem 1.6rem;margin-top:2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.pb-left h3{font-family:'Orbitron',monospace;font-size:.85rem;font-weight:700;color:var(--c);text-transform:uppercase;letter-spacing:1px;margin-bottom:.3rem}
+.pb-left p{font-size:.82rem;color:var(--mt);font-family:'Inter',sans-serif}
+.pb-right{font-family:'Orbitron',monospace;font-size:1.4rem;font-weight:900;color:var(--g);white-space:nowrap}
+.tick{font-family:'Orbitron',monospace;font-size:.7rem;color:var(--mt);text-align:right;margin-top:.2rem}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="ld">
+  <div class="ld-logo">NEXUS PLAY</div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+  <div class="ld-txt">Initializing system...</div>
+</div>
+
+<!-- SCROLL BAR -->
+<div id="pg"></div>
+
+<!-- PARTICLES -->
+<div id="pts"></div>
+
+<!-- CURSOR -->
+<div id="cu"></div>
+<div id="cu2"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nlogo"><div class="nbox">🎮</div>NEXUS PLAY</a>
+  <div class="nlinks">
+    <a href="#how">Cara Pesan</a>
+    <a href="#fac">Fasilitas</a>
+    <a href="#pricing">Paket</a>
+    <a href="#units">Unit</a>
+    <a href="#reviews">Review</a>
+    <a href="#faq">FAQ</a>
+    <a href="#order" class="nbtn">BOOKING</a>
+  </div>
+  <button class="hbg" id="hbg" onclick="toggleMM()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mmenu" id="mm">
+  <a href="#how" onclick="toggleMM()">Cara Pesan</a>
+  <a href="#fac" onclick="toggleMM()">Fasilitas</a>
+  <a href="#pricing" onclick="toggleMM()">Paket Harga</a>
+  <a href="#units" onclick="toggleMM()">Cek Unit</a>
+  <a href="#reviews" onclick="toggleMM()">Review</a>
+  <a href="#faq" onclick="toggleMM()">FAQ</a>
+  <a href="#order" onclick="toggleMM()" style="color:var(--c);font-weight:700">📋 Booking Sekarang</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hbg2"></div>
+  <div class="hgrd"></div>
+  <div style="position:relative;z-index:2;width:100%;padding:0 1rem">
+    <div class="badge rv"><span class="bdot"></span>BUKA 24 JAM · 7 HARI · NON-STOP</div>
+    <h1 class="hero rv"><span class="hw">Arena Mabar</span><span class="hg">Kasta Tertinggi</span></h1>
+    <p class="hsub rv">Upgrade pengalaman gaming-mu. PS4 &amp; PS5 spesifikasi tinggi, internet 1Gbps anti-lag, kursi ergonomis, dan suasana neon cyberpunk yang bikin betah berjam-jam.</p>
+    <div class="btns rv">
+      <a href="#order" class="bp">⚡ BOOKING SEKARANG</a>
+      <a href="#reviews" class="bs">⭐ Lihat Testimoni</a>
+    </div>
+    <div class="stats rv">
+      <div class="si"><span class="sn" id="c1">0</span><span class="sl">Unit Tersedia</span></div>
+      <div class="si"><span class="sn" id="c2">0</span><span class="sl">Game Koleksi</span></div>
+      <div class="si"><span class="sn" id="c3">0</span><span class="sl">Gamer Puas</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq">
+  <div class="mt2" id="mqt">
+    <span class="mi">PS5 DualSense</span><span class="mi">4K OLED 65"</span><span class="mi">Dolby Atmos</span><span class="mi">Internet 1Gbps</span><span class="mi">Private Room VVIP</span><span class="mi">Cafe 24/7</span><span class="mi">Full AC</span><span class="mi">200+ Game Titles</span><span class="mi">PS VR2 Setup</span><span class="mi">Zero Lag Guarantee</span>
+    <span class="mi">PS5 DualSense</span><span class="mi">4K OLED 65"</span><span class="mi">Dolby Atmos</span><span class="mi">Internet 1Gbps</span><span class="mi">Private Room VVIP</span><span class="mi">Cafe 24/7</span><span class="mi">Full AC</span><span class="mi">200+ Game Titles</span><span class="mi">PS VR2 Setup</span><span class="mi">Zero Lag Guarantee</span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="inn">
+    <div class="rv" style="text-align:center;max-width:580px;margin:0 auto">
+      <span class="tag">// CARA_PESAN.EXE</span>
+      <h2 class="sec">Booking <span>Super Mudah</span></h2>
+      <div class="ln" style="margin:.85rem auto 1.1rem"></div>
+      <p class="sub" style="margin:0 auto">4 langkah sederhana — dari pilih paket sampai duduk gaming, semua beres dalam menit.</p>
+    </div>
+    <div class="steps rv">
+      <div class="step"><div class="sn2">01</div><span class="si2">🎯</span><h3>Pilih Paket</h3><p>Reguler (PS4), VIP (PS5), atau VVIP Private Room dengan PS VR2. Semua tersedia!</p></div>
+      <div class="step"><div class="sn2">02</div><span class="si2">📅</span><h3>Isi Jadwal</h3><p>Pilih tanggal, jam mulai, dan durasi. Bisa langsung walk-in atau booking terlebih dahulu.</p></div>
+      <div class="step"><div class="sn2">03</div><span class="si2">💬</span><h3>Konfirmasi WA</h3><p>Kirim detail booking via WhatsApp. Konfirmasi dalam 5 menit, unit diamankan untukmu.</p></div>
+      <div class="step"><div class="sn2">04</div><span class="si2">🚀</span><h3>Gas Mabar!</h3><p>Datang sesuai jadwal, tunjukkan konfirmasi, dan langsung enjoy sesi gaming terbaik!</p></div>
+    </div>
+
+    <!-- PROMO BANNER -->
+    <div class="promo-banner rv">
+      <div class="pb-left">
+        <h3>🏷️ Happy Hour Spesial!</h3>
+        <p>Diskon 50% untuk semua paket · Senin–Kamis, pukul 10.00–14.00 WIB<br>Booking 5 jam ke atas? Otomatis diskon 10%! Walk-in welcome.</p>
+      </div>
+      <div style="text-align:right">
+        <div class="pb-right" id="countdown">00:00:00</div>
+        <div class="tick">sisa waktu happy hour</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section id="fac">
+  <div class="inn">
+    <div class="rl"><span class="tag">// FASILITAS.EXE</span><h2 class="sec">Gear <span>Terbaik</span></h2><div class="ln"></div><p class="sub">Dirancang untuk satu tujuan: pengalaman gaming yang tidak akan terlupakan.</p></div>
+    <div class="fgrid rv">
+      <div class="fc"><div class="fi">🌐</div><h3>Anti-Lag Net</h3><p>Fiber dedicated 1Gbps, ping &lt;5ms. Zero buffering untuk semua game online kompetitif.</p></div>
+      <div class="fc"><div class="fi">🖥️</div><h3>4K Ultra Display</h3><p>Monitor hingga 65" OLED 4K HDR 120Hz. Grafis yang bikin rahang drop ke lantai.</p></div>
+      <div class="fc"><div class="fi">🎧</div><h3>Immersive Audio</h3><p>Soundbar Dolby Atmos. Ruang kedap suara khusus VVIP untuk total immersion.</p></div>
+      <div class="fc"><div class="fi">🛋️</div><h3>Max Comfort</h3><p>Sofa ergonomis premium & gaming beanbag anti-pegal. Sesi 8 jam terasa nyaman.</p></div>
+      <div class="fc"><div class="fi">☕</div><h3>Cafe 24/7</h3><p>Kopi, energy drink, mie instan, snack — amunisi begadang lengkap kapanpun.</p></div>
+      <div class="fc"><div class="fi">❄️</div><h3>Full AC</h3><p>Suhu optimal agar fokus terjaga. Private AC tersendiri khusus di ruang VVIP.</p></div>
+      <div class="fc"><div class="fi">🔒</div><h3>Private Room</h3><p>Ruang VVIP tertutup eksklusif. Mabar squad tanpa distraksi, full immersion mode.</p></div>
+      <div class="fc"><div class="fi">🎮</div><h3>200+ Titles</h3><p>Koleksi game terlengkap. Semua genre, semua era. Gak akan kehabisan pilihan!</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="inn">
+    <div class="rv" style="text-align:center"><span class="tag">// SELECT_CLASS.EXE</span><h2 class="sec">Pilih <span>Level-mu</span></h2><div class="ln" style="margin:.85rem auto 1.1rem"></div><p class="sub" style="margin:0 auto">Dari Ranked sampai Godlike — ada paket untuk setiap jenis gamer.</p></div>
+    <div class="pgrid rv">
+      <div class="pc">
+        <p class="pt3 tc">// RANKED</p><h3 class="pnm">Reguler</h3>
+        <div style="margin-bottom:1.2rem"><span class="pnum nc">Rp 15k</span><span class="punit">per jam · PS4 Pro</span></div>
+        <div class="pdiv"></div>
+        <ul class="fl2"><li><span class="ck cc">✓</span>TV LED 43" Full HD</li><li><span class="ck cc">✓</span>PS4 Pro + DualShock 4</li><li><span class="ck cc">✓</span>Gaming Beanbag</li><li><span class="ck cc">✓</span>Internet 1Gbps Shared</li><li><span class="ck cc">✓</span>Akses Mini Cafe</li></ul>
+        <button class="bbtn bbc" onclick="openModal('Reguler',15000)">MULAI BOOKING</button>
+      </div>
+      <div class="pc pcf">
+        <div class="pbadge">⚡ PRO PLAYER</div>
+        <p class="pt3 tv">// ELITE</p><h3 class="pnm">VIP</h3>
+        <div style="margin-bottom:1.2rem"><span class="pnum nv">Rp 30k</span><span class="punit">per jam · PS5</span></div>
+        <div class="pdiv"></div>
+        <ul class="fl2"><li><span class="ck cv">✓</span>Smart TV 55" 4K 120Hz</li><li><span class="ck cv">✓</span>PS5 + DualSense Controller</li><li><span class="ck cv">✓</span>Sofa Premium 2 Seat</li><li><span class="ck cv">✓</span>Dedicated Internet Line</li><li><span class="ck cv">✓</span>Snack Gratis 1 Porsi</li><li><span class="ck cv">✓</span>Semua 200+ Game Tersedia</li></ul>
+        <button class="bbtn bbv" onclick="openModal('VIP',30000)">MULAI BOOKING</button>
+      </div>
+      <div class="pc">
+        <p class="pt3 tg">// GODLIKE</p><h3 class="pnm">VVIP</h3>
+        <div style="margin-bottom:1.2rem"><span class="pnum ng">Rp 60k</span><span class="punit">per jam · PS5 + VR2</span></div>
+        <div class="pdiv"></div>
+        <ul class="fl2"><li><span class="ck cg">✓</span>TV OLED 65" 4K HDR</li><li><span class="ck cg">✓</span>PS5 + PS VR2 Full Setup</li><li><span class="ck cg">✓</span>Private Room + AC Sendiri</li><li><span class="ck cg">✓</span>Dolby Atmos Surround</li><li><span class="ck cg">✓</span>Unlimited Snack & Drink</li><li><span class="ck cg">✓</span>Priority Booking 24/7</li></ul>
+        <button class="bbtn bbg" onclick="openModal('VVIP',60000)">MULAI BOOKING</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNITS -->
+<section id="units">
+  <div class="inn">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.1rem;margin-bottom:1.9rem" class="rv">
+      <div><span class="tag">// LIVE_RADAR.EXE</span><h2 class="sec">Status <span>Unit</span></h2><div class="ln"></div><p class="sub">Real-time ketersediaan. Klik BOOKING pada unit yang kosong!</p></div>
+      <div style="display:flex;gap:.7rem;flex-wrap:wrap;align-items:center">
+        <div style="display:flex;align-items:center;gap:6px;font-size:.75rem;color:#94a3b8"><span style="width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c);display:inline-block"></span>Ready</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:.75rem;color:#94a3b8"><span style="width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 6px #ef4444;display:inline-block"></span>In Use</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:.75rem;color:#94a3b8"><span style="width:7px;height:7px;border-radius:50%;background:#f59e0b;box-shadow:0 0 6px #f59e0b;display:inline-block"></span>Maintenance</div>
+      </div>
+    </div>
+    <div class="uflt rv" id="uflt">
+      <button class="uf act" onclick="filterUnits('all',this)">Semua</button>
+      <button class="uf" onclick="filterUnits('REGULER',this)">Reguler (PS4)</button>
+      <button class="uf" onclick="filterUnits('VIP',this)">VIP (PS5)</button>
+      <button class="uf" onclick="filterUnits('VVIP',this)">VVIP</button>
+    </div>
+    <div class="ugrd rv" id="ugrd"></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="inn">
+    <div class="rv" style="text-align:center"><span class="tag">// PLAYER_REVIEWS.LOG</span><h2 class="sec">Kata <span>Mereka</span></h2><div class="ln" style="margin:.85rem auto 1.1rem"></div></div>
+    <div class="rvgrd rv">
+      <div class="rvc"><div class="stars">★★★★★</div><p class="rvtxt">"Internet-nya beneran anti-lag! Main ranked Valorant 3 jam, ping stabil di bawah 10ms. Sofa-nya nyaman banget, sampe lupa pulang. Jadi langganan tiap weekend!"</p><div class="rva"><div class="av av1">RZ</div><div><p class="avn">Rizky Aditya</p><p class="avs">VIP Regular · Gamer Kompetitif</p></div></div></div>
+      <div class="rvc"><div class="stars">★★★★★</div><p class="rvtxt">"Room VVIP-nya gila banget. Private, AC dingin sendiri, TV OLED gede, plus ada PS VR2. Ulang tahun squad di sini, worth it banget. Pasti balik lagi tahun depan!"</p><div class="rva"><div class="av av2">SN</div><div><p class="avn">Sinta Nawang</p><p class="avs">VVIP · Birthday Squad Party</p></div></div></div>
+      <div class="rvc"><div class="stars">★★★★★</div><p class="rvtxt">"Harga reguler tapi kualitas bintang 5. Kopi-nya enak, tempatnya bersih dan wangi. Staff-nya ramah dan sangat membantu. Ini baru rental PS yang beneran!"</p><div class="rva"><div class="av av3">MF</div><div><p class="avn">Muhammad Faris</p><p class="avs">Reguler · Mahasiswa Gamer</p></div></div></div>
+      <div class="rvc"><div class="stars">★★★★☆</div><p class="rvtxt">"Koleksi game-nya komplit banget! Dari FIFA, Elden Ring, sampai game jadul juga ada. Puas banget. Cuma saranin tambah unit VIP karena sering penuh."</p><div class="rva"><div class="av av4">DA</div><div><p class="avn">Dimas Arya</p><p class="avs">VIP · RPG Enthusiast</p></div></div></div>
+      <div class="rvc"><div class="stars">★★★★★</div><p class="rvtxt">"Pertama kali coba VVIP karena penasaran sama PS VR2. Langsung jatuh cinta! Pengalaman VR-nya beda level total. Udah extend booking 3x dalam seminggu ini haha."</p><div class="rva"><div class="av av5">PL</div><div><p class="avn">Putri Lestari</p><p class="avs">VVIP · VR Gaming Fanatic</p></div></div></div>
+      <div class="rvc"><div class="stars">★★★★★</div><p class="rvtxt">"Sistem booking via WA-nya praktis banget. Tinggal chat, konfirmasi, dateng langsung main. Pelayanannya cepat dan ramah. Highly recommended untuk semua gamer!"</p><div class="rva"><div class="av av1">BA</div><div><p class="avn">Bagus Adi</p><p class="avs">Reguler · Casual Gamer</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="inn">
+    <div class="rl"><span class="tag">// FAQ.TXT</span><h2 class="sec">Pertanyaan <span>Sering Ditanya</span></h2><div class="ln"></div></div>
+    <div class="flist rv">
+      <div class="fitem"><button class="fq" onclick="tFaq(this)"><span>Apakah bisa walk-in tanpa booking terlebih dahulu?</span><span class="ficon">+</span></button><div class="fa"><p>Bisa! Walk-in selalu disambut selama unit masih tersedia. Namun untuk memastikan unit favoritmu (terutama VVIP), kami sarankan booking H-1 via WhatsApp agar tidak kehabisan slot.</p></div></div>
+      <div class="fitem"><button class="fq" onclick="tFaq(this)"><span>Berapa minimal dan maksimal durasi sewa?</span><span class="ficon">+</span></button><div class="fa"><p>Minimal sewa adalah 1 jam untuk semua paket. Tidak ada batas maksimum — kamu bisa sewa sepanjang malam! Ada diskon 10% untuk 5 jam ke atas, dan 15% untuk 8 jam ke atas.</p></div></div>
+      <div class="fitem"><button class="fq" onclick="tFaq(this)"><span>Apakah bisa extend waktu sewa saat sedang bermain?</span><span class="ficon">+</span></button><div class="fa"><p>Tentu! Selama unit belum dipesan orang lain untuk jadwal berikutnya, kamu bisa extend langsung ke kasir. Bayar tambahan sesuai durasi perpanjangan. Mudah sekali!</p></div></div>
+      <div class="fitem"><button class="fq" onclick="tFaq(this)"><span>Game apa saja yang tersedia di NEXUS PLAY?</span><span class="ficon">+</span></button><div class="fa"><p>Kami punya 200+ judul game: FIFA, eFootball, GTA V & VI, Elden Ring, God of War, Horizon, Tekken 8, Mortal Kombat, Spider-Man, Call of Duty, dan masih banyak lagi. Update rutin tiap bulan!</p></div></div>
+      <div class="fitem"><button class="fq" onclick="tFaq(this)"><span>Berapa orang yang bisa bermain di satu unit?</span><span class="ficon">+</span></button><div class="fa"><p>Reguler: 1-2 orang (tambahan controller Rp 5rb/jam). VIP: 1-2 orang (sofa 2 seat). VVIP Private Room: hingga 4-6 orang — cocok untuk squad mabar atau acara kelompok!</p></div></div>
+      <div class="fitem"><button class="fq" onclick="tFaq(this)"><span>Apakah ada promo atau diskon khusus?</span><span class="ficon">+</span></button><div class="fa"><p>Ada! Happy Hour 50% (Senin–Kamis 10.00–14.00 WIB), diskon 10% sewa 5 jam+, diskon 15% sewa 8 jam+, dan voucher dari Mini Game di website ini. Follow Instagram kami untuk promo harian!</p></div></div>
+      <div class="fitem"><button class="fq" onclick="tFaq(this)"><span>Metode pembayaran apa yang diterima?</span><span class="ficon">+</span></button><div class="fa"><p>Kami menerima: Tunai (cash), Transfer Bank (BCA/BRI/Mandiri), GoPay, OVO, DANA, ShopeePay, dan QRIS. Semua e-wallet didukung!</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section id="order">
+  <div class="inn">
+    <div class="rv" style="text-align:center"><span class="tag">// BOOKING.FORM</span><h2 class="sec">Booking <span>Sekarang</span></h2><div class="ln" style="margin:.85rem auto 1.1rem"></div><p class="sub" style="margin:0 auto">Isi form di bawah — kami konfirmasi via WhatsApp dalam 5 menit!</p></div>
+    <div class="owrap rv">
+      <div class="oform">
+        <p class="ftitle">📋 Form Reservasi</p>
+        <div class="fg"><label class="fl3">Nama Lengkap</label><input class="fi3" id="fN" type="text" placeholder="Masukkan nama kamu"></div>
+        <div class="fg"><label class="fl3">Nomor WhatsApp</label><input class="fi3" id="fW" type="tel" placeholder="08xx-xxxx-xxxx"></div>
+        <div class="fg"><label class="fl3">Pilih Paket</label>
+          <select class="fi3" id="fP" onchange="updOrd()">
+            <option value="15000">Reguler (PS4) — Rp 15.000/jam</option>
+            <option value="30000">VIP (PS5) — Rp 30.000/jam</option>
+            <option value="60000">VVIP (PS5 + VR2) — Rp 60.000/jam</option>
+          </select>
+        </div>
+        <div class="frow">
+          <div class="fg"><label class="fl3">Tanggal Main</label><input class="fi3" id="fD" type="date"></div>
+          <div class="fg"><label class="fl3">Jam Mulai</label><input class="fi3" id="fT" type="time" value="10:00"></div>
+        </div>
+        <div class="fg"><label class="fl3">Durasi (Jam)</label>
+          <select class="fi3" id="fDr" onchange="updOrd()">
+            <option value="1">1 Jam</option><option value="2">2 Jam</option><option value="3">3 Jam</option>
+            <option value="4">4 Jam</option><option value="5">5 Jam 🏷️ Diskon 10%</option>
+            <option value="6">6 Jam 🏷️ Diskon 10%</option><option value="8">8 Jam 🏷️ Diskon 15%</option>
+          </select>
+        </div>
+        <div class="fg"><label class="fl3">Kode Voucher (Opsional)</label><input class="fi3" id="fV" type="text" placeholder="Contoh: NEXUS15"></div>
+        <div class="pprev">
+          <div><p class="pplbl" id="odsc">1 jam × Rp 15.000</p><p style="font-size:.7rem;color:var(--mt);font-family:'Inter',sans-serif;margin-top:2px">Estimasi total bayar</p></div>
+          <span class="pptot" id="otot">Rp 15.000</span>
+        </div>
+        <button class="wabtn" onclick="sendWa()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          KIRIM VIA WHATSAPP
+        </button>
+      </div>
+      <div class="oinfo">
+        <div class="icard">
+          <h4>📍 Lokasi Kami</h4>
+          <p style="text-align:center;font-size:2.2rem;margin:.5rem 0">🗺️</p>
+          <p style="text-align:center"><strong style="color:#fff">NEXUS PLAY Gaming Center</strong><br>Jl. Gamer Paradise No. 42<br>Kec. Purwosari, Pasuruan, Jawa Timur<br><br>📱 +62 812-3456-7890<br>📧 nexusplay@gmail.com</p>
+        </div>
+        <div class="icard"><h4>⏰ Jam Operasional</h4><ul><li>Senin – Jumat: 08.00 – 02.00 WIB</li><li>Sabtu – Minggu: 08.00 – 04.00 WIB</li><li>Libur Nasional: 10.00 – 02.00 WIB</li><li>Happy Hour: Senin–Kamis 10–14 WIB</li></ul></div>
+        <div class="icard"><h4>💰 Metode Pembayaran</h4><ul><li>Tunai (Cash)</li><li>Transfer Bank (BCA, BRI, Mandiri)</li><li>GoPay / OVO / DANA / ShopeePay</li><li>QRIS (semua e-wallet)</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 65% 55% at 50% 50%,rgba(0,245,255,.05) 0%,transparent 65%);pointer-events:none"></div>
+  <div class="ctai rv">
+    <h2 class="ctitle">Ready to<br><span style="background:linear-gradient(90deg,var(--c),var(--m));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Level Up?</span></h2>
+    <p class="csub">Jangan tunggu lama — unit favoritmu bisa habis kapan saja. Booking sekarang dan amankan sesi gaming terbaik hidupmu!</p>
+    <div class="btns"><a href="#order" class="bp">🎮 BOOKING SEKARANG</a><a href="https://wa.me/6281234567890?text=Halo%20NEXUS%20PLAY!%20Saya%20ingin%20tanya%20ketersediaan%20unit." class="bs" target="_blank" rel="noopener">💬 Chat WhatsApp</a></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="finner">
+    <div class="fbrand">
+      <span class="flogo">NEXUS PLAY</span>
+      <p class="fdesc">Arena gaming PS4 & PS5 premium dengan fasilitas kelas atas. Buka 24 jam, walk-in welcome, booking mudah via WhatsApp. Level up pengalaman gamingmu bersama kami!</p>
+      <div class="soc"><a class="sli" href="#" title="Instagram">📸</a><a class="sli" href="#" title="TikTok">🎵</a><a class="sli" href="#" title="Facebook">📘</a><a class="sli" href="https://wa.me/6281234567890" title="WhatsApp" target="_blank" rel="noopener">💬</a></div>
+    </div>
+    <div class="fcol"><h4>Paket</h4><a href="#pricing">Reguler (PS4)</a><a href="#pricing">VIP (PS5)</a><a href="#pricing">VVIP Private Room</a><a href="#order">Booking Sekarang</a></div>
+    <div class="fcol"><h4>Informasi</h4><a href="#fac">Fasilitas</a><a href="#how">Cara Pesan</a><a href="#reviews">Testimoni</a><a href="#faq">FAQ</a></div>
+    <div class="fcol"><h4>Kontak</h4><a href="https://wa.me/6281234567890" target="_blank" rel="noopener">📱 0812-3456-7890</a><p>📧 nexusplay@gmail.com</p><p>📍 Jl. Gamer Paradise 42, Pasuruan</p><p>🕐 Buka 24 Jam (Weekend s/d 04.00)</p></div>
+  </div>
+  <div class="fbot"><span class="fbotxt">© 2026 NEXUS PLAY Gaming Center. All rights reserved. Made with 🎮 for gamers in Pasuruan, Jawa Timur.</span><button class="btop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button></div>
+</footer>
+
+<!-- MODAL -->
+<div class="ovl" id="ovl" onclick="hOv(event)">
+  <div class="modal">
+    <div class="mhd"><div><p class="mt3">RESERVASI UNIT</p><p class="mlbl" id="mlbl">Paket terpilih</p></div><button class="mclose" onclick="closeModal()">✕</button></div>
+    <div class="fg"><label class="fl3">Nama Lengkap</label><input class="fi3" id="mN" type="text" placeholder="Nama kamu"></div>
+    <div class="fg"><label class="fl3">Nomor WhatsApp</label><input class="fi3" id="mW" type="tel" placeholder="08xx-xxxx-xxxx"></div>
+    <div class="frow">
+      <div class="fg"><label class="fl3">Jadwal Mulai</label><input class="fi3" id="mT" type="datetime-local"></div>
+      <div class="fg"><label class="fl3">Durasi</label><select class="fi3" id="mDr" onchange="updModal()"><option value="1">1 Jam</option><option value="2">2 Jam</option><option value="3">3 Jam</option><option value="4">4 Jam</option><option value="5">5 Jam</option><option value="6">6 Jam</option></select></div>
+    </div>
+    <div class="pprev" style="margin-bottom:1.1rem"><div><p class="pplbl" id="mdsc">1 jam × Rp 0</p><p style="font-size:.7rem;color:var(--mt);font-family:'Inter',sans-serif;margin-top:2px">Total estimasi bayar</p></div><span class="pptot" id="mtot">Rp 0</span></div>
+    <button class="sbtn" onclick="subModal()">⚡ KONFIRMASI BOOKING</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><p class="tt" id="ttt">✓ SUKSES!</p><p class="tm2" id="ttm">Berhasil!</p></div>
+
+<script>
+// LOADER
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('ld').classList.add('go'),1350));
+
+// PARTICLES
+(function(){
+  const c=document.getElementById('pts'),cols=['rgba(0,245,255,','rgba(255,0,170,','rgba(255,215,0,'];
+  for(let i=0;i<30;i++){
+    const p=document.createElement('div');p.className='pt';
+    const s=Math.random()*3+1.5,col=cols[Math.floor(Math.random()*cols.length)];
+    Object.assign(p.style,{width:s+'px',height:s+'px',left:Math.random()*100+'%',background:col+'0.7)',boxShadow:`0 0 ${s*2}px ${col}0.5)`,animationDuration:(Math.random()*20+15)+'s',animationDelay:(Math.random()*15)+'s'});
+    c.appendChild(p);
+  }
+})();
+
+// CURSOR
+const cu=document.getElementById('cu'),cu2=document.getElementById('cu2');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cu.style.left=mx+'px';cu.style.top=my+'px';});
+(function a(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cu2.style.left=rx+'px';cu2.style.top=ry+'px';requestAnimationFrame(a);})();
+
+// SCROLL PROGRESS + NAV
+window.addEventListener('scroll',()=>{
+  const d=document.documentElement;
+  document.getElementById('pg').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';
+  document.getElementById('nav').classList.toggle('sc',window.scrollY>50);
+});
+
+// REVEAL
+const ro=new IntersectionObserver(en=>en.forEach(e=>{if(e.isIntersecting)e.target.classList.add('up');}),{threshold:.1});
+document.querySelectorAll('.rv,.rl,.rr').forEach(el=>ro.observe(el));
+
+// MOBILE MENU
+function toggleMM(){document.getElementById('mm').classList.toggle('op');}
+
+// COUNTERS
+function animN(el,n,suf=''){let c=0,t=n/55,ti=setInterval(()=>{c=Math.min(c+t,n);el.textContent=Math.floor(c)+suf;if(c>=n)clearInterval(ti);},18);}
+const co=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){animN(document.getElementById('c1'),12,'+');animN(document.getElementById('c2'),200,'+');animN(document.getElementById('c3'),1500,'+');co.disconnect();}});});
+co.observe(document.querySelector('.stats'));
+
+// COUNTDOWN TIMER (happy hour calc)
+function updTimer(){
+  const now=new Date(),h=now.getHours(),m=now.getMinutes(),s=now.getSeconds(),d=now.getDay();
+  const wd=d>=1&&d<=4;
+  const inHH=wd&&h>=10&&h<14;
+  let rem=0;
+  if(inHH){rem=(14-h-1)*3600+(59-m)*60+(60-s);}
+  else if(wd&&h<10){rem=(10-h-1)*3600+(59-m)*60+(60-s);}
+  else{rem=0;}
+  if(rem>0){
+    const hh=String(Math.floor(rem/3600)).padStart(2,'0');
+    const mm=String(Math.floor((rem%3600)/60)).padStart(2,'0');
+    const ss=String(rem%60).padStart(2,'0');
+    document.getElementById('countdown').textContent=hh+':'+mm+':'+ss;
+  } else {
+    document.getElementById('countdown').textContent='--:--:--';
+  }
+}
+setInterval(updTimer,1000);updTimer();
+
+// UNITS
+const units=[
+  {id:1,name:'PS4 Reguler — 01',cat:'REGULER',status:'available',price:15000,end:null},
+  {id:2,name:'PS4 Reguler — 02',cat:'REGULER',status:'occupied',price:15000,end:'21:30'},
+  {id:3,name:'PS4 Reguler — 03',cat:'REGULER',status:'available',price:15000,end:null},
+  {id:4,name:'PS4 Reguler — 04',cat:'REGULER',status:'occupied',price:15000,end:'22:00'},
+  {id:5,name:'PS5 VIP — 01',cat:'VIP',status:'available',price:30000,end:null},
+  {id:6,name:'PS5 VIP — 02',cat:'VIP',status:'available',price:30000,end:'23:15'},
+  {id:7,name:'PS5 VIP — 03',cat:'VIP',status:'available',price:30000,end:null},
+  {id:8,name:'VVIP Private Room',cat:'VVIP',status:'available',price:60000,end:null},
+  {id:9,name:'VVIP Suite — 01',cat:'VVIP',status:'maintenance',price:60000,end:null},
+];
+let af='all';
+function renderU(){
+  const fil=af==='all'?units:units.filter(u=>u.cat===af);
+  document.getElementById('ugrd').innerHTML=fil.map(u=>{
+    const a=u.status==='available',m=u.status==='maintenance';
+    const cl=a?'ua':m?'um':'uo',dl=a?'dca':m?'dma':'dre',sl=a?'sca':m?'sma':'sre',st=a?'READY':m?'MAINTENANCE':'IN USE';
+    return`<div class="uc ${cl}"><div class="ust"><span class="dl ${dl}"></span><span class="${sl}">${st}</span></div><p class="ucat">${u.cat}</p><h4 class="uname">${u.name}</h4>${u.end?`<p class="utm">⏱ Selesai ~${u.end}</p>`:''}${a?`<button class="ubtn" onclick="openModal('${u.cat}',${u.price},'${u.name}')">BOOKING</button>`:''}</div>`;
+  }).join('');
+}
+function filterUnits(f,btn){af=f;document.querySelectorAll('.uf').forEach(b=>b.classList.remove('act'));btn.classList.add('act');renderU();}
+renderU();
+
+// MODAL
+let curP=0;
+function openModal(cat,price,uname){
+  curP=price;
+  document.getElementById('mlbl').textContent=(uname||'Paket '+cat)+' · Rp '+price.toLocaleString('id-ID')+'/jam';
+  const now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset());
+  document.getElementById('mT').value=now.toISOString().slice(0,16);
+  document.getElementById('mN').value='';document.getElementById('mW').value='';
+  document.getElementById('mDr').value='1';updModal();
+  document.getElementById('ovl').classList.add('on');
+}
+function closeModal(){document.getElementById('ovl').classList.remove('on');}
+function hOv(e){if(e.target===e.currentTarget)closeModal();}
+function updModal(){
+  const d=parseInt(document.getElementById('mDr').value),t=curP*d;
+  document.getElementById('mdsc').textContent=d+' jam × Rp '+curP.toLocaleString('id-ID');
+  document.getElementById('mtot').textContent='Rp '+t.toLocaleString('id-ID');
+}
+function subModal(){
+  const n=document.getElementById('mN').value.trim(),w=document.getElementById('mW').value.trim(),t=document.getElementById('mT').value;
+  if(!n||!w||!t){showToast('⚠️ Data Belum Lengkap!','Isi semua field terlebih dahulu.');return;}
+  closeModal();showToast('✓ BOOKING DIKIRIM!','Untuk '+n+' · cek WhatsApp kamu!');
+}
+function showToast(tt,msg){
+  document.getElementById('ttt').textContent=tt;document.getElementById('ttm').textContent=msg;
+  const t=document.getElementById('toast');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),4500);
+}
+
+// ORDER FORM
+(function(){
+  const td=new Date().toISOString().split('T')[0];
+  document.getElementById('fD').value=td;document.getElementById('fD').min=td;
+})();
+function updOrd(){
+  const p=parseInt(document.getElementById('fP').value),d=parseInt(document.getElementById('fDr').value);
+  let disc=1;if(d>=8)disc=0.85;else if(d>=5)disc=0.9;
+  const tot=Math.round(p*d*disc);
+  const nm=document.getElementById('fP').options[document.getElementById('fP').selectedIndex].text.split('—')[0].trim();
+  document.getElementById('odsc').textContent=d+' jam × '+nm+(disc<1?' 🏷️ Diskon!':'');
+  document.getElementById('otot').textContent='Rp '+tot.toLocaleString('id-ID');
+}
+function sendWa(){
+  const n=document.getElementById('fN').value.trim(),w=document.getElementById('fW').value.trim();
+  const pkg=document.getElementById('fP').options[document.getElementById('fP').selectedIndex].text;
+  const date=document.getElementById('fD').value,time=document.getElementById('fT').value;
+  const dur=document.getElementById('fDr').value,vc=document.getElementById('fV').value.trim();
+  const tot=document.getElementById('otot').textContent;
+  if(!n||!w||!date){showToast('⚠️ Lengkapi Data!','Isi nama, nomor WA, dan tanggal.');return;}
+  const msg=`Halo NEXUS PLAY! Saya ingin booking:%0A%0A👤 Nama: ${encodeURIComponent(n)}%0A📱 WA: ${w}%0A🎮 Paket: ${encodeURIComponent(pkg)}%0A📅 Tanggal: ${date}%0A⏰ Jam: ${time} WIB%0A⌛ Durasi: ${dur} jam%0A${vc?'🏷️ Voucher: '+encodeURIComponent(vc)+'%0A':''}💰 Estimasi: ${encodeURIComponent(tot)}%0A%0AMohon konfirmasi ketersediaan unit. Terima kasih!`;
+  window.open('https://wa.me/6281234567890?text='+msg,'_blank');
+}
+
+// FAQ
+function tFaq(btn){
+  const it=btn.parentElement,was=it.classList.contains('op');
+  document.querySelectorAll('.fitem.op').forEach(i=>i.classList.remove('op'));
+  if(!was)it.classList.add('op');
+}
+
+</script>
+</body>
+</html>
